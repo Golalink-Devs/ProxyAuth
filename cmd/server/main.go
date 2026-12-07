@@ -3,21 +3,26 @@ package main
 import (
 	"log"
 	"os"
+	"strings"
 
 	"go-proxyauth/internal/api"
 	"go-proxyauth/internal/data"
 )
 
 func main() {
-	data.NewSQLiteStore(nil)
 	if err := data.LoadEnv(); err != nil {
 		log.Fatalf("Load env failed: %v", err)
 	}
+	store, err := data.NewSQLiteStore(data.GetEnvPointer("DB_PATH"))
+	if err != nil {
+		log.Fatalf("Init store failed: %v", err)
+	}
+	defer store.Close()
 	adr := os.Getenv("PORT")
 	if adr == "" {
 		adr = "8080"
 	}
-	adminKey := os.Getenv("ADMIN_KEY")
+	adminKey := strings.TrimSpace(os.Getenv("ADMIN_KEY"))
 	if adminKey == "" {
 		log.Fatal("ADMIN_KEY is empty")
 	}

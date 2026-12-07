@@ -6,9 +6,13 @@ Details later.
 ```ini
 # Basic settings
 PORT=8080
-# Admin key
+# SQLite database path (optional)
+DB_PATH="data/tokens.db"
+# Admin key (change before deployment)
 ADMIN_KEY="admin123"
 ```
+
+The server exits if the database cannot be initialized. The example admin key must be changed before deployment.
 
 ## Routes
 
@@ -20,8 +24,13 @@ ADMIN_KEY="admin123"
     HEADERS:
     ```json
     {
-        "Authorization": "yourtoken"
+        "X-Admin-Key": "youradminkey"
     }
+    ```
+
+    JSON:
+    ```json
+    {"token": "yourtoken"}
     ```
 
 - admin

@@ -3,6 +3,7 @@ package data
 import (
 	"crypto/sha256"
 	"crypto/subtle"
+	"errors"
 	"slices"
 	"sync"
 
@@ -131,7 +132,9 @@ func hashToken(token string) (string, error) {
 }
 
 func CheckToken(rawToken string) bool {
-	if !CheckTokenFormat(rawToken) {
+	// bcrypt can only create hashes for tokens up to 72 bytes.
+	// Do not apply the stricter creation policy to existing tokens.
+	if rawToken == "" || len(rawToken) > 72 {
 		return false
 	}
 
@@ -176,6 +179,10 @@ func UpdateToken(oldToken string, newToken string) error {
 	defer mu.Unlock()
 	defer rebuildLocked()
 
+	if Storage == nil {
+		return errors.New("token storage is not initialized")
+	}
+
 	newIdx := locateLocked(newToken)
 	oldIdx := locateLocked(oldToken)
 
@@ -215,6 +222,10 @@ func UpdateToken(oldToken string, newToken string) error {
 func DeleteToken(rawToken string) error {
 	mu.Lock()
 	defer mu.Unlock()
+
+	if Storage == nil {
+		return errors.New("token storage is not initialized")
+	}
 
 	idx := locateLocked(rawToken)
 	if idx == -1 {

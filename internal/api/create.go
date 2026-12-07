@@ -48,7 +48,7 @@ func Create(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, core.Response{
 			Status:  "error",
 			Code:    "invalid_token",
-			Message: "Token length must be between 10 and 64 characters",
+			Message: "Token length must be between 10 and 64 bytes",
 		})
 		return
 	}
