@@ -22,12 +22,6 @@ func main() {
 		log.Fatal("ADMIN_KEY is empty")
 	}
 	data.AdminKey = adminKey
-	serverVersion := os.Getenv("SERVER_VERSION")
-	if serverVersion == "" {
-		serverVersion = "1.0.0"
-	}
-	data.LatestVersion = serverVersion
-	log.Printf("Server version: %s", serverVersion)
 
 	router, err := api.Router()
 	if err != nil {

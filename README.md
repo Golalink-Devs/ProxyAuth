@@ -8,8 +8,6 @@ Details later.
 PORT=8080
 # Admin key
 ADMIN_KEY="admin123"
-# Server version
-SERVER_VERSION=1.0.0
 ```
 
 ## Routes

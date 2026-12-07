@@ -25,7 +25,7 @@ func Router() (*gin.Engine, error) {
 
 	// Auth
 	authGroup := r.Group("/auth")
-	authGroup.POST("/auth", middleware.RateLimitIP(25, 5*time.Second), Auth)
+	authGroup.POST("/auth", middleware.RateLimitIP(40, 1*time.Second), Auth)
 
 	// Admin
 	adminGroup := r.Group("/admin")

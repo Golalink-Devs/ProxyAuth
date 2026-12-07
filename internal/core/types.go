@@ -17,5 +17,5 @@ type IpLimit struct {
 }
 
 type Registeration struct {
-	Password string `json:"password" binding:"required"`
+	Token string `json:"token" binding:"required"`
 }

@@ -2,38 +2,32 @@ package api
 
 import (
 	"net/http"
+	"strings"
 
-	"go-proxyauth/internal/core"
 	"go-proxyauth/internal/data"
 
 	"github.com/gin-gonic/gin"
 )
 
+type AuthRequest struct {
+	Authorization string `json:"authorization"`
+	Token         string `json:"token"`
+}
+
 func Auth(c *gin.Context) {
-	adminKey := c.GetHeader("X-Admin-Key")
-	if data.AdminKey == "" || adminKey != data.AdminKey {
-		c.JSON(http.StatusUnauthorized, core.Response{
-			Status:  "error",
-			Code:    "unauthorized",
-			Message: "Invalid or missing admin key",
-		})
+	var req AuthRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"success": false, "message": "Unauthorized"})
 		return
 	}
 
-	token := c.GetHeader("Authorization")
-	if token != "" {
-		if data.CheckToken(token) {
-			c.JSON(http.StatusOK, core.Response{
-				Status:  "ok",
-				Code:    "success",
-				Message: "Login success",
-			})
-			return
-		}
+	adminKey := strings.TrimPrefix(strings.TrimSpace(req.Authorization), "Bearer ")
+	token := strings.TrimSpace(req.Token)
+
+	if !data.AdminKeyMatch(strings.TrimSpace(adminKey)) || token == "" || len(token) > 256 || !data.CheckToken(token) {
+		c.JSON(http.StatusUnauthorized, gin.H{"success": false, "message": "Unauthorized"})
+		return
 	}
-	c.JSON(http.StatusUnauthorized, core.Response{
-		Status:  "error",
-		Code:    "unauthorized",
-		Message: "Unauthorized token",
-	})
+
+	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Login success"})
 }

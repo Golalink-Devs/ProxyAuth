@@ -1,6 +1,7 @@
 package data
 
 import (
+	"crypto/subtle"
 	"slices"
 	"sync"
 
@@ -8,11 +9,10 @@ import (
 )
 
 var (
-	mu            sync.RWMutex
-	LatestVersion string
-	Tokens        []string
-	AdminKey      string
-	Storage       *SQLiteStore
+	mu       sync.RWMutex
+	Tokens   []string
+	AdminKey string
+	Storage  *SQLiteStore
 )
 
 func (s *SQLiteStore) LoadTokens() ([]string, error) {
@@ -31,6 +31,15 @@ func (s *SQLiteStore) LoadTokens() ([]string, error) {
 		list = append(list, pwd)
 	}
 	return list, rows.Err()
+}
+
+func AdminKeyMatch(key string) bool {
+	mu.RLock()
+	defer mu.RUnlock()
+	if AdminKey == "" {
+		return false // fail-closed
+	}
+	return subtle.ConstantTimeCompare([]byte(key), []byte(AdminKey)) == 1
 }
 
 func findTokenIndex(rawToken string) int {
