@@ -13,7 +13,7 @@ func Router() (*gin.Engine, error) {
 
 	// Auth
 	authGroup := r.Group("/auth")
-	authGroup.POST("/auth", Auth) // Remove limit from proxy request
+	authGroup.POST("/verify", Auth) // Remove limit from proxy request
 
 	// Admin
 	adminGroup := r.Group("/admin")

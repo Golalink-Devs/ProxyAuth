@@ -1,6 +1,9 @@
 # ProxyAuth
 
-Details later.
+[![ci](https://github.com/Golalink-Devs/ProxyAuth/actions/workflows/ci.yml/badge.svg)](https://github.com/Golalink-Devs/ProxyAuth/actions/workflows/ci.yml)
+[![go](https://img.shields.io/github/go-mod/go-version/Golalink-Devs/ProxyAuth)](go.mod)
+
+A lightweight auth server for [LavaProxy](https://github.com/Golalink-Devs/LavaProxy) or you can even use it as other verify system!
 
 ## Configuration
 ```ini
@@ -17,7 +20,7 @@ The server exits if the database cannot be initialized. The example admin key mu
 ## Routes
 
 - auth
-  - auth
+  - verify
 
     Auth by token
 
