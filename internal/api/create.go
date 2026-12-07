@@ -44,7 +44,7 @@ func Create(c *gin.Context) {
 		return
 	}
 
-	if data.CheckTokenFormat(req.Token) {
+	if !data.CheckTokenFormat(req.Token) {
 		c.JSON(http.StatusBadRequest, core.Response{
 			Status:  "error",
 			Code:    "invalid_token",
@@ -53,7 +53,7 @@ func Create(c *gin.Context) {
 		return
 	}
 
-	if !data.CheckToken(req.Token) {
+	if data.CheckToken(req.Token) {
 		c.JSON(http.StatusConflict, core.Response{
 			Status:  "error",
 			Code:    "token_exists",
