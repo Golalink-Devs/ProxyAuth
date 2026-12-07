@@ -15,8 +15,7 @@ type RegisterRequest struct {
 }
 
 func Create(c *gin.Context) {
-	adminKey := c.GetHeader("X-Admin-Key")
-	if data.AdminKey == "" || adminKey != data.AdminKey {
+	if !data.AdminKeyMatch(strings.TrimSpace(c.GetHeader("X-Admin-Key"))) {
 		c.JSON(http.StatusUnauthorized, core.Response{
 			Status:  "error",
 			Code:    "unauthorized",
@@ -54,7 +53,7 @@ func Create(c *gin.Context) {
 		return
 	}
 
-	if data.CheckToken(req.Token) {
+	if !data.CheckToken(req.Token) {
 		c.JSON(http.StatusConflict, core.Response{
 			Status:  "error",
 			Code:    "token_exists",

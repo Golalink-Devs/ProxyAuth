@@ -10,25 +10,30 @@ import (
 )
 
 type AuthRequest struct {
-	Authorization string `json:"authorization"`
-	Password      string `json:"password"`
+	Token string `json:"token"`
 }
 
 func Auth(c *gin.Context) {
-	var req AuthRequest
-	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusUnauthorized, gin.H{"success": false, "message": "Unauthorized"})
+	if !data.AdminKeyMatch(strings.TrimSpace(c.GetHeader("X-Admin-Key"))) {
+		deny(c)
 		return
 	}
 
-	adminKey := strings.TrimPrefix(strings.TrimSpace(req.Authorization), "Bearer ")
-	token := strings.TrimSpace(req.Password)
+	var req AuthRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		deny(c)
+		return
+	}
 
-	if !data.AdminKeyMatch(strings.TrimSpace(adminKey)) ||
-		token == "" || !data.CheckTokenFormat(token) || !data.CheckToken(token) {
-		c.JSON(http.StatusUnauthorized, gin.H{"success": false, "message": "Unauthorized"})
+	token := strings.TrimSpace(req.Token)
+	if token == "" || len(token) > 256 || !data.CheckToken(token) {
+		deny(c)
 		return
 	}
 
 	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Login success"})
+}
+
+func deny(c *gin.Context) {
+	c.JSON(http.StatusUnauthorized, gin.H{"success": false, "message": "Unauthorized"})
 }
