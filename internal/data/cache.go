@@ -64,6 +64,13 @@ func CheckToken(rawToken string) bool {
 	return findTokenIndex(rawToken) != -1
 }
 
+func CheckTokenFormat(token string) bool {
+	if len(token) < 10 || len(token) > 64 {
+		return false
+	}
+	return true
+}
+
 func UpdateToken(oldToken string, newToken string) error {
 	newHashed, err := hashToken(newToken)
 	if err != nil {

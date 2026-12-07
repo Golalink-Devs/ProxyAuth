@@ -45,7 +45,7 @@ func Delete(c *gin.Context) {
 		return
 	}
 
-	if !data.CheckToken(req.Token) {
+	if !data.CheckToken(req.Token) || !data.CheckTokenFormat(req.Token) {
 		c.JSON(http.StatusNotFound, core.Response{
 			Status:  "error",
 			Code:    "token_not_found",

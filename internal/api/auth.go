@@ -11,7 +11,7 @@ import (
 
 type AuthRequest struct {
 	Authorization string `json:"authorization"`
-	Token         string `json:"token"`
+	Password      string `json:"password"`
 }
 
 func Auth(c *gin.Context) {
@@ -22,9 +22,10 @@ func Auth(c *gin.Context) {
 	}
 
 	adminKey := strings.TrimPrefix(strings.TrimSpace(req.Authorization), "Bearer ")
-	token := strings.TrimSpace(req.Token)
+	token := strings.TrimSpace(req.Password)
 
-	if !data.AdminKeyMatch(strings.TrimSpace(adminKey)) || token == "" || len(token) > 256 || !data.CheckToken(token) {
+	if !data.AdminKeyMatch(strings.TrimSpace(adminKey)) ||
+		token == "" || !data.CheckTokenFormat(token) || !data.CheckToken(token) {
 		c.JSON(http.StatusUnauthorized, gin.H{"success": false, "message": "Unauthorized"})
 		return
 	}

@@ -45,6 +45,15 @@ func Create(c *gin.Context) {
 		return
 	}
 
+	if data.CheckTokenFormat(req.Token) {
+		c.JSON(http.StatusBadRequest, core.Response{
+			Status:  "error",
+			Code:    "invalid_token",
+			Message: "Token length must be between 10 and 64 characters",
+		})
+		return
+	}
+
 	if data.CheckToken(req.Token) {
 		c.JSON(http.StatusConflict, core.Response{
 			Status:  "error",
