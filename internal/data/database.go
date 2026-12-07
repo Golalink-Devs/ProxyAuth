@@ -35,16 +35,19 @@ func NewSQLiteStore(dbPath *string) (*SQLiteStore, error) {
 	db.SetMaxOpenConns(1)
 
 	if err := db.Ping(); err != nil {
+		db.Close()
 		return nil, err
 	}
 
 	store := &SQLiteStore{db: db}
 	if err := store.initTable(); err != nil {
+		db.Close()
 		return nil, err
 	}
 
 	loaded, err := store.LoadTokens()
 	if err != nil {
+		db.Close()
 		return nil, err
 	}
 

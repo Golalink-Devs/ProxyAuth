@@ -15,8 +15,7 @@ type DeleteRequest struct {
 }
 
 func Delete(c *gin.Context) {
-	adminKey := c.GetHeader("X-Admin-Key")
-	if data.AdminKey == "" || adminKey != data.AdminKey {
+	if !data.AdminKeyMatch(strings.TrimSpace(c.GetHeader("X-Admin-Key"))) {
 		c.JSON(http.StatusUnauthorized, core.Response{
 			Status:  "error",
 			Code:    "unauthorized",
