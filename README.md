@@ -8,7 +8,8 @@ A lightweight auth server for [LavaProxy](https://github.com/Golalink-Devs/LavaP
 ## Configuration
 ```ini
 # Basic settings
-PORT=8080
+PORT=8081
+HOST="127.0.0.1"
 # SQLite database path (optional)
 DB_PATH="data/tokens.db"
 # Admin key (change before deployment)

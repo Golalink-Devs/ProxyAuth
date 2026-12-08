@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"os"
 	"strings"
@@ -11,28 +12,33 @@ import (
 
 func main() {
 	if err := data.LoadEnv(); err != nil {
-		log.Fatalf("Load env failed: %v", err)
+		log.Fatalf("[AUTH] Load env failed: %v", err)
 	}
 	store, err := data.NewSQLiteStore(data.GetEnvPointer("DB_PATH"))
 	if err != nil {
-		log.Fatalf("Init store failed: %v", err)
+		log.Fatalf("[AUTH] Init store failed: %v", err)
 	}
 	defer store.Close()
-	adr := os.Getenv("PORT")
-	if adr == "" {
-		adr = "8080"
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8081"
+	}
+	host := os.Getenv("HOST")
+	if host == "" {
+		host = "127.0.0.1"
 	}
 	adminKey := strings.TrimSpace(os.Getenv("ADMIN_KEY"))
 	if adminKey == "" {
-		log.Fatal("ADMIN_KEY is empty")
+		log.Fatal("[AUTH] ADMIN_KEY is empty")
 	}
 	data.AdminKey = adminKey
 
 	router, err := api.Router()
 	if err != nil {
-		log.Fatalf("Router setup failed: %v", err)
+		log.Fatalf("[AUTH] Router setup failed: %v", err)
 	}
-	if err := router.Run(":" + adr); err != nil {
-		log.Fatal("Router run failed: ", err)
+	listenAddress := fmt.Sprintf("%s:%s", host, port)
+	if err := router.Run(listenAddress); err != nil {
+		log.Fatal("[AUTH] Router run failed: ", err)
 	}
 }
