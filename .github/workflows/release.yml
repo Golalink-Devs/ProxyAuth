@@ -69,32 +69,32 @@ jobs:
           # Windows AMD64
           GOOS=windows GOARCH=amd64 CGO_ENABLED=0 \
             go build -trimpath -ldflags="-s -w" \
-            -o dist/proxyauth_windows_amd64.exe ./cmd/proxy
+            -o dist/proxyauth_windows_amd64.exe ./cmd/server
 
           # Windows ARM64
           GOOS=windows GOARCH=arm64 CGO_ENABLED=0 \
             go build -trimpath -ldflags="-s -w" \
-            -o dist/proxyauth_windows_arm64.exe ./cmd/proxy
+            -o dist/proxyauth_windows_arm64.exe ./cmd/server
 
           # Linux AMD64
           GOOS=linux GOARCH=amd64 CGO_ENABLED=0 \
             go build -trimpath -ldflags="-s -w" \
-            -o dist/proxyauth_linux_amd64 ./cmd/proxy
+            -o dist/proxyauth_linux_amd64 ./cmd/server
 
           # Linux ARM64
           GOOS=linux GOARCH=arm64 CGO_ENABLED=0 \
             go build -trimpath -ldflags="-s -w" \
-            -o dist/proxyauth_linux_arm64 ./cmd/proxy
+            -o dist/proxyauth_linux_arm64 ./cmd/server
 
           # macOS AMD64
           GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 \
             go build -trimpath -ldflags="-s -w" \
-            -o dist/proxyauth_darwin_amd64 ./cmd/proxy
+            -o dist/proxyauth_darwin_amd64 ./cmd/server
 
           # macOS ARM64
           GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 \
             go build -trimpath -ldflags="-s -w" \
-            -o dist/proxyauth_darwin_arm64 ./cmd/proxy
+            -o dist/proxyauth_darwin_arm64 ./cmd/server
 
       - name: Generate Changelog
         shell: bash
